@@ -1,14 +1,12 @@
 import * as blades from "./pages";
 import * as locales from "./locales";
 import { defineAppModule, useExtensionPoint } from "@vc-shell/framework";
-import { markRaw } from "vue";
 import type { CatalogToolbarCommand } from "./toolbar";
 
 // "Bulk actions" on the Catalog list toolbar (legacy: catalogBulkActionsModule's toolbarService registration)
 useExtensionPoint("catalog-items-toolbar").add({
   id: "bulk-actions",
   priority: 30,
-  component: markRaw({ render: () => null }),
   meta: {
     title: "BULKACTIONS.TITLE",
     icon: "lucide-layers",
